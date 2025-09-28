@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Товари з MongoDB</h1>
+      <nav>
+        <a href="/">Головна</a>
+        <a href="/login">Логін</a>
+        <a href="/register">Реєстрація</a>
+        <a href="/protected">/protected</a>
+        <a href="/items">Товари</a>
+      </nav>
+    </header>
+
+    <main class="card stack">
+      <% if (!items || items.length === 0) { %>
+        <p class="muted">Поки що немає жодного товару. Додай дані через MongoDB Atlas.</p>
+      <% } else { %>
+        <ul class="stack">
+          <% items.forEach(i => { %>
+            <li class="card">
+              <strong><%= i.title %></strong><br>
+              <span class="muted">Категорія:</span> <%= i.category %><br>
+              <span class="muted">Ціна:</span> <%= i.price %> грн.
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </main>
+
+    <footer>© Home Work 64.</footer>
+  </div>
+</body>
+</html>
